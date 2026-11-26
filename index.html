@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacob Kaplan-Hall — Portfolio</title>
+  <meta name="description" content="Game developer, tools programmer and maker in Pittsburgh, PA. Unity editor tools, embedded control systems, and 3D-printed hardware.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#top">Jacob Kaplan-Hall</a>
+      <div class="nav-links">
+        <a href="#games">Games</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== INTRO ===================== -->
+    <section class="hero">
+      <p class="eyebrow">Pittsburgh, PA</p>
+      <h1>I build games, the tools behind them, and things you can hold.</h1>
+      <p class="lead">
+        Game developer (Unity / C# / C++) with a soft spot for developer tools that make the creative
+        process faster. Off the screen I design embedded control systems on the Raspberry Pi Pico,
+        model parts in Fusion, and 3D print just about everything.
+      </p>
+      <div class="index">
+        <a href="#balancer">Furuta Pendulum</a>
+        <a href="#sequence-editor">Fighting Game Sequence Editor</a>
+        <a href="#text-adventure">Text Adventure Editor</a>
+        <a href="#audio-puzzle">Audio Effect Puzzle System</a>
+        <a href="#hotas">3D Printed HOTAS</a>
+        <a href="#drones">FPV Drones</a>
+        <a href="#posing-tool">Animation Posing Tool</a>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED: BALANCER ===================== -->
+    <article class="project featured" id="balancer">
+      <header class="project-head">
+        <p class="kind">Featured · Embedded · Control systems · CAD</p>
+        <h2>Furuta Pendulum Desk Toy</h2>
+        <p class="tagline">An inverted pendulum desk toy I'm designing for production, built around the Raspberry Pi Pico.</p>
+        <div class="tags"><span>Raspberry Pi Pico</span><span>PIO</span><span>PID</span><span>LQR</span><span>Stepper motor</span><span>Magnetic encoder</span><span>Fusion</span><span>KiCad</span></div>
+      </header>
+
+      <div class="project-body">
+        <div class="prose">
+          <p>
+            This style of inverted pendulum, with a rotating pivot and swing arm, is called a
+            <strong>Furuta pendulum</strong>. Katsuhisa Furuta developed it in 1992 at the Tokyo
+            Institute of Technology. You'll usually find them in classrooms and research labs, where
+            they're used to study control theory. It turns out they're also just really cool. I've
+            probably spent hours pushing mine around and watching it settle back to perfectly still.
+          </p>
+          <p>
+            What surprised me was that nobody sells one just to play with. The kits that exist are
+            usually a raw pile of metal hardware, sensors and wires, with no controller or software to
+            make them work. I want to make something anyone can have fun with, plus a few features for
+            the curious, without needing an engineering degree.
+          </p>
+          <ul>
+            <li>An on-device <strong>interface</strong> for changing control settings and modes.</li>
+            <li><strong>Live graphs</strong> that show the control system working in real time.</li>
+            <li>A few hidden easter eggs :)</li>
+          </ul>
+          <p>
+            This version drives the central rotation with a <strong>stepper motor through a pulley</strong>,
+            and measures the pendulum angle with a <strong>magnetic rotary encoder</strong>. The project
+            started as a way to explore control systems: PID control at first, then more advanced
+            techniques such as <strong>LQR</strong>. Along the way I learned a huge amount about
+            embedded development on the Raspberry Pi Pico.
+          </p>
+        </div>
+
+        <div class="media-col">
+          <figure>
+            <video class="portrait" src="images/balancer/Active-Stability.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <figcaption>Active stabilization: nudge the pendulum and it settles back to perfectly still.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="video-row">
+        <figure>
+          <video class="portrait" src="images/balancer/Swing-Up.mp4#t=0.1" controls muted playsinline preload="metadata"></video>
+          <figcaption>Swing-up: the controller pumps energy into the pendulum until it can catch it upright.</figcaption>
+        </figure>
+        <figure>
+          <video class="portrait" src="images/balancer/Interface.mp4#t=0.1" controls muted playsinline preload="metadata"></video>
+          <figcaption>Using the interface to change settings and modes.</figcaption>
+        </figure>
+      </div>
+
+      <div class="deep-dive">
+        <h3>The production board</h3>
+        <p class="sub-lead">
+          A custom controller PCB I designed in KiCad to take the pendulum from prototype to product.
+          The first boards are on their way to me now.
+        </p>
+        <div class="split">
+          <div class="prose">
+            <p>The board puts everything the pendulum needs into one layout:</p>
+            <ul>
+              <li>A <strong>Raspberry Pi Pico</strong> socketed as the main controller.</li>
+              <li>A <strong>TMC2209</strong> stepper driver module for quiet, precise motor control.</li>
+              <li><strong>24 V DC input</strong>, with an onboard DC-DC converter supplying 5 V to the logic.</li>
+              <li>Keyed connectors for the <strong>motor</strong>, the <strong>angle sensor</strong>, and the <strong>user interface</strong>.</li>
+              <li>A keep-out zone under the Pico's antenna and four corner mounting holes.</li>
+            </ul>
+          </div>
+          <div class="figure-pair">
+            <figure>
+              <a href="images/balancer/circuit-board-render.png" target="_blank"><img src="images/balancer/circuit-board-render.png" alt="3D render of the controller PCB with Raspberry Pi Pico, TMC2209 driver and connectors" loading="lazy"></a>
+              <figcaption>3D render of the assembled board.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/balancer/circuit-board-diagram.png" target="_blank"><img src="images/balancer/circuit-board-diagram.png" alt="KiCad PCB layout showing traces between the Pico, TMC2209, sensor, motor and interface connectors" loading="lazy"></a>
+              <figcaption>KiCad layout.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="deep-dive">
+        <h3>Deep dive: the Pico's Programmable I/O</h3>
+        <div class="split">
+          <div class="prose">
+            <p>
+              One feature unique to the Pico is <strong>Programmable Input/Output (PIO)</strong>. The
+              Pico has 2 PIO blocks, each running 4 state machines with a small instruction set. Every
+              instruction takes exactly one clock cycle, so timing is easy to predict.
+            </p>
+            <p>
+              PIO is mainly meant to let developers implement almost any digital hardware interface
+              without dedicated hardware. It can also extend the Pico's built-in UART, I2C and SPI so it
+              can talk to many more devices at once.
+            </p>
+            <p>
+              I used a PIO block as an <strong>adjustable timer for the stepper motor's step
+              pulses</strong>. The CPU runs the main control loop and simply updates the pulse rate,
+              while the PIO generates the pulses. That allows much higher step rates and more accurate
+              motor control.
+            </p>
+          </div>
+          <div class="figure-pair">
+            <figure>
+              <a href="images/balancer/pio-block-diagram.png" target="_blank"><img src="images/balancer/pio-block-diagram.png" alt="Block diagram of a Raspberry Pi Pico PIO block and its state machines" loading="lazy"></a>
+              <figcaption>PIO block diagram.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/balancer/cad-cutaway.png" target="_blank"><img src="images/balancer/cad-cutaway.png" alt="Fusion section view of the pendulum pivot, arm and base" loading="lazy"></a>
+              <figcaption>Fusion cutaway of the pivot, swing arm and base.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===================== GAME DEVELOPMENT ===================== -->
+    <section class="group" id="games">
+      <h2 class="group-title">Game Development</h2>
+      <p class="group-lead">Unity tools and systems. Most of my favorite work makes life easier for designers.</p>
+
+      <!-- Sequence editor -->
+      <article class="project" id="sequence-editor">
+        <header class="project-head">
+          <p class="kind">Unity editor tool · C#</p>
+          <h3>Fighting Game Sequence Editor</h3>
+          <p class="tagline">A designer tool for defining animation-based action sequences in a fighting game.</p>
+          <div class="tags"><span>Unity</span><span>C#</span><span>Editor tooling</span><span>ScriptableObjects</span></div>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              Designers use this tool to build the animation-based sequences behind every move in a
+              fighting game. It works like Unity's animation timeline, but it's built from the ground up
+              for the features you need when designing fighting game moves.
+            </p>
+            <p>A sequence stores the character's state at each point in an animation, for example:</p>
+            <ul>
+              <li>Hitboxes and hurtboxes</li>
+              <li>Move impulses</li>
+              <li>Particle effects</li>
+              <li>Gameplay triggers</li>
+            </ul>
+            <p>
+              Sequences are <strong>ScriptableObjects</strong>, so they can be edited on the fly. That
+              gives designers maximum freedom to test while creating new characters. Hitboxes and
+              animation are drawn over the selected character so changes are easy to see.
+            </p>
+            <p class="note">
+              This tool is in development for an unannounced title. For NDA reasons, the version shown
+              only supports hitboxes.
+            </p>
+          </div>
+          <div class="media-col">
+            <div class="embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/pUifAQL0jZ4" title="Fighting Game Sequence Editor demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figure>
+              <a href="images/games/sequence-editor-hitboxes.png" target="_blank"><img src="images/games/sequence-editor-hitboxes.png" alt="Game camera view and scene view with hitboxes over a character" loading="lazy"></a>
+              <figcaption>Left: the game camera. Right: hitboxes drawn over the character.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/games/sequence-editor-timeline.png" target="_blank"><img src="images/games/sequence-editor-timeline.png" alt="Sequence editor timeline with hurtbox keyframes" loading="lazy"></a>
+              <figcaption>The sequence timeline with hurtbox keyframes.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Text adventure editor -->
+      <article class="project" id="text-adventure">
+        <header class="project-head">
+          <p class="kind">Unity editor tool · GraphView API</p>
+          <h3>Node-Based Text Adventure Editor</h3>
+          <p class="tagline">A custom Unity editor for writing and playing text adventures with choices, variables, conditions and images.</p>
+          <div class="tags"><span>Unity</span><span>C#</span><span>GraphView</span><span>Editor tooling</span></div>
+          <p class="links"><a class="button small" href="https://drive.google.com/file/d/1TljBZbDnqn2iZdQ5oVwB_HAKLZbtIWsH/view?usp=sharing" target="_blank" rel="noopener">Download demo project</a></p>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              The editor is built directly on Unity's <strong>GraphView API</strong>, so designers can
+              create and edit custom nodes, connect them, and move them around the graph to stay
+              organized. For example, a choice's output can connect to another dialogue node with more
+              choices.
+            </p>
+            <p>
+              Stories are organized in two levels. A <strong>world graph</strong> holds room nodes
+              connected by one or more paths, and each room node opens its own <strong>room
+              graph</strong>.
+            </p>
+            <ul>
+              <li>The player leaves a room by reaching an <strong>exit</strong> node, which sends them down the path with the same name.</li>
+              <li>In the next room they start at the <strong>entry</strong> node with that path's name.</li>
+            </ul>
+            <p>This abstraction makes it much easier for designers to organize and change a game's room structure.</p>
+          </div>
+          <div class="media-col">
+            <figure>
+              <a href="images/games/text-adventure-dialogue.png" target="_blank"><img src="images/games/text-adventure-dialogue.png" alt="Dialogue nodes with choices connected in the graph editor" loading="lazy"></a>
+              <figcaption>Dialogue nodes: each choice connects to the next node.</figcaption>
+            </figure>
+            <figure>
+              <a href="images/games/text-adventure-world-graph.png" target="_blank"><img src="images/games/text-adventure-world-graph.png" alt="World graph of room nodes connected by named paths" loading="lazy"></a>
+              <figcaption>The world graph: rooms connected by named paths.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Audio puzzle -->
+      <article class="project" id="audio-puzzle">
+        <header class="project-head">
+          <p class="kind">Gameplay system · Audio · Physics</p>
+          <h3>Modular Audio Effect Puzzle System</h3>
+          <p class="tagline">A modular audio system with adjustable effects, built into a physics system the player can interact with.</p>
+          <div class="tags"><span>Unity</span><span>C#</span><span>Audio Mixer</span><span>Physics interaction</span></div>
+          <p class="links">
+            <a class="button small" href="https://drive.google.com/file/d/1Qp6QpEQ5YsDA2mVPWkfnXo9jIyCfEeUY/view?usp=sharing" target="_blank" rel="noopener">Download demo project</a>
+            <a class="button small" href="https://docs.google.com/document/d/1LFdzrT6RDEoM_t-aUjQbdmofiY_KPzMNzZl9clYjPCY/edit?usp=sharing" target="_blank" rel="noopener">Read the documentation</a>
+          </p>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              I built this system for a puzzle/horror game with a unique focus on sound. The player
+              plugs an audio source into a speaker with a cable to play a sound. Guitar-pedal-style
+              effects go in between: source to the effect's input, effect's output to the speaker.
+            </p>
+            <figure class="inline-diagram">
+              <img src="images/games/audio-signal-flow.png" alt="Audio Source to Effect to Speaker signal flow" loading="lazy">
+            </figure>
+            <p>
+              Every component is a physics object the player can grab, move and connect freely.
+            </p>
+            <p>
+              Under the hood, the system <strong>dynamically connects runtime Unity Audio Mixers</strong>
+              instead of using Audio Effect components. I built it this way to avoid the runtime cost of
+              stacking MonoBehaviour components. Exposing the mixer parameters lets effects change
+              during gameplay.
+            </p>
+            <p class="note">
+              This approach solved a real problem at the time. Unity's newer DSPGraph framework now
+              offers dynamic control over audio processing and rendering. Very cool stuff!
+            </p>
+          </div>
+          <div class="media-col">
+            <div class="embed">
+              <iframe src="https://www.youtube-nocookie.com/embed/gqtabGflNeY" title="Modular Audio Effect Puzzle System demo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <figure>
+              <a href="images/games/audio-effects-scene.jpg" target="_blank"><img src="images/games/audio-effects-scene.jpg" alt="Several sources, effects and a speaker connected with cables" loading="lazy"></a>
+              <figcaption>Chaining multiple sources and effects (flange, low-pass, wah).</figcaption>
+            </figure>
+            <figure>
+              <a href="images/games/audio-effect-example.jpg" target="_blank"><img src="images/games/audio-effect-example.jpg" alt="Source, effect and speaker cubes connected by cables" loading="lazy"></a>
+              <figcaption>The simplest chain: source → effect → speaker.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== HARDWARE & MAKING ===================== -->
+    <section class="group" id="hardware">
+      <h2 class="group-title">Hardware &amp; Making</h2>
+      <p class="group-lead">Things I've designed, printed, wired and tuned.</p>
+
+      <!-- HOTAS -->
+      <article class="project" id="hotas">
+        <header class="project-head">
+          <p class="kind">3D printing · Electronics · Mechanical design</p>
+          <h3>3D Printed HOTAS Flight Stick</h3>
+          <p class="tagline">A 26-button flight stick and gimbal that has held up to more than 3 years and 500+ hours of use.</p>
+          <div class="tags"><span>3D printing</span><span>Magnetic encoders</span><span>Button matrix</span><span>Soldering</span></div>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              The stick is modeled after the F-16's. The gimbal is based on
+              <a href="https://www.thingiverse.com/thing:2496028" target="_blank" rel="noopener">Olukelo's gimbal design</a>,
+              which I modified to use <strong>magnetic encoders</strong> to measure the X and Y axes.
+              It works extremely well, and I can swap in different gimbal cams for different amounts of detent.
+            </p>
+            <p>
+              The stick has <strong>26 buttons</strong>. Twenty of them are wired as a
+              <strong>5 × 4 button matrix</strong>, which cuts the wires needed for those buttons from
+              20 down to 9.
+            </p>
+
+            <figure class="matrix">
+              <svg viewBox="0 0 360 250" role="img" aria-label="Diagram of a 5 by 4 button matrix: 5 row wires and 4 column wires reach 20 buttons">
+                <g class="m-wire">
+                  <line x1="70" y1="40"  x2="330" y2="40"/>
+                  <line x1="70" y1="80"  x2="330" y2="80"/>
+                  <line x1="70" y1="120" x2="330" y2="120"/>
+                  <line x1="70" y1="160" x2="330" y2="160"/>
+                  <line x1="70" y1="200" x2="330" y2="200"/>
+                </g>
+                <g class="m-wire col">
+                  <line x1="110" y1="20" x2="110" y2="225"/>
+                  <line x1="170" y1="20" x2="170" y2="225"/>
+                  <line x1="230" y1="20" x2="230" y2="225"/>
+                  <line x1="290" y1="20" x2="290" y2="225"/>
+                </g>
+                <g class="m-btn">
+                  <circle cx="110" cy="40" r="7"/><circle cx="170" cy="40" r="7"/><circle cx="230" cy="40" r="7"/><circle cx="290" cy="40" r="7"/>
+                  <circle cx="110" cy="80" r="7"/><circle cx="170" cy="80" r="7"/><circle cx="230" cy="80" r="7"/><circle cx="290" cy="80" r="7"/>
+                  <circle cx="110" cy="120" r="7"/><circle cx="170" cy="120" r="7"/><circle cx="230" cy="120" r="7"/><circle cx="290" cy="120" r="7"/>
+                  <circle cx="110" cy="160" r="7"/><circle cx="170" cy="160" r="7"/><circle cx="230" cy="160" r="7"/><circle cx="290" cy="160" r="7"/>
+                  <circle cx="110" cy="200" r="7"/><circle cx="170" cy="200" r="7"/><circle cx="230" cy="200" r="7"/><circle cx="290" cy="200" r="7"/>
+                </g>
+                <g class="m-label">
+                  <text x="20" y="44">R1</text><text x="20" y="84">R2</text><text x="20" y="124">R3</text><text x="20" y="164">R4</text><text x="20" y="204">R5</text>
+                  <text x="102" y="244">C1</text><text x="162" y="244">C2</text><text x="222" y="244">C3</text><text x="282" y="244">C4</text>
+                </g>
+              </svg>
+              <figcaption>5 row wires + 4 column wires = 9 wires for 20 buttons. Each button sits where a row crosses a column.</figcaption>
+            </figure>
+
+            <p>
+              I've used this stick for over 3 years. Even though it's printed in plain PLA, it has held
+              up surprisingly well with no serious wear. In more than 500 hours I've only had to replace
+              a single switch.
+            </p>
+          </div>
+          <div class="media-col gallery-2">
+            <figure class="span-2">
+              <a href="images/hotas/hotas-1.jpg" target="_blank"><img src="images/hotas/hotas-1.jpg" alt="3D printed F-16 style flight stick on its gimbal" loading="lazy"></a>
+            </figure>
+            <figure>
+              <a href="images/hotas/hotas-2.jpg" target="_blank"><img src="images/hotas/hotas-2.jpg" alt="Another angle of the 3D printed flight stick" loading="lazy"></a>
+            </figure>
+            <figure>
+              <a href="images/hotas/inside-wiring.jpg" target="_blank"><img src="images/hotas/inside-wiring.jpg" alt="Inside the grip: switch wiring" loading="lazy"></a>
+            </figure>
+            <figure class="span-2">
+              <a href="images/hotas/external-wiring.jpg" target="_blank"><img src="images/hotas/external-wiring.jpg" alt="Gimbal base with encoder and wiring to the controller board" loading="lazy"></a>
+              <figcaption>Gimbal, magnetic encoder, and wiring to the controller board.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Drones -->
+      <article class="project" id="drones">
+        <header class="project-head">
+          <p class="kind">Electronics · Control systems · Hobby</p>
+          <h3>FPV Drones &amp; PID Tuning</h3>
+          <p class="tagline">I've been building and flying FPV quadcopters since 2020: 4 of my own, plus several for friends.</p>
+          <div class="tags"><span>Soldering</span><span>PID tuning</span><span>Flight controllers</span><span>Data analysis</span></div>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              I've always enjoyed the build itself, from choosing parts to wiring the electronics. It
+              took me a while to get comfortable flying, but I'm glad I stuck with it. The part I find
+              most interesting is <strong>tuning</strong>.
+            </p>
+            <p>
+              Because of uneven weight distribution, small differences between motors, and air
+              disturbances, feeding the same power to all four motors won't keep a drone level. It
+              will flip over almost immediately. Staying stable takes constant measurement of the
+              drone's orientation and constant adjustment of each motor's speed. That happens
+              thousands of times a second in a <strong>PID loop</strong>, which compares the current
+              rotation with the desired rotation and produces corrections to close the gap.
+            </p>
+            <p>The question is how hard the loop should push:</p>
+            <ul>
+              <li><strong>Too hard</strong>, and the drone overshoots its target, sometimes oscillating as it keeps overshooting.</li>
+              <li><strong>Too soft</strong>, and it feels sluggish and struggles with even light turbulence.</li>
+            </ul>
+            <p>
+              Finding the right values is called tuning. A well-tuned drone feels responsive and stays
+              in control even in heavy turbulence, such as when it descends through the air churned up
+              by its own propellers (propwash).
+            </p>
+          </div>
+          <div class="media-col">
+            <figure>
+              <video class="portrait" src="images/drones/Well-Tuned-Flight.mp4#t=0.1" controls muted playsinline preload="metadata"></video>
+              <figcaption>A well-tuned flight.</figcaption>
+            </figure>
+            <div class="gallery-2">
+              <figure>
+                <a href="images/drones/drones.jpg" target="_blank"><img src="images/drones/drones.jpg" alt="Two FPV quadcopters" loading="lazy"></a>
+              </figure>
+              <figure>
+                <a href="images/drones/build-progress.jpg" target="_blank"><img src="images/drones/build-progress.jpg" alt="Drone build in progress: soldered ESC and flight electronics" loading="lazy"></a>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <figure class="wide">
+          <a href="images/drones/pid-tuning-chart.png" target="_blank"><img src="images/drones/pid-tuning-chart.png" alt="Pitch step-response chart comparing eight PID tuning passes" loading="lazy"></a>
+          <figcaption>
+            Step-response logs from successive tuning passes. Early tunes (red, yellow) overshoot by
+            30–60% and oscillate; the final tunes (green to blue) settle at the target with almost no
+            overshoot and about 11–12 ms latency.
+          </figcaption>
+        </figure>
+      </article>
+
+      <!-- Posing tool -->
+      <article class="project" id="posing-tool">
+        <header class="project-head">
+          <p class="kind">Makerspace · Education · 3D printing</p>
+          <h3>3D Printed Animation Posing Tool</h3>
+          <p class="tagline">A posing practice tool built with Algonquin College's Animation department.</p>
+          <div class="tags"><span>Fusion</span><span>PLA + PETG</span><span>Snap fits</span><span>Teaching tools</span></div>
+        </header>
+
+        <div class="project-body">
+          <div class="prose">
+            <p>
+              I developed this tool at Algonquin College as a collaboration between the Makerspace and
+              the Animation department. It represents the upper and lower torso in a simplified form,
+              so students can focus on fundamental body proportions and posing.
+            </p>
+            <p>
+              The two torso pieces are printed in <strong>PLA</strong>. The snap-fit joint connecting
+              them is <strong>PETG</strong>, which reduces wear and holds poses more firmly.
+            </p>
+          </div>
+          <div class="media-col gallery-2">
+            <figure>
+              <a href="images/learning-tools/posing-tool-1.jpg" target="_blank"><img src="images/learning-tools/posing-tool-1.jpg" alt="Posing tool with the upper torso tilted" loading="lazy"></a>
+            </figure>
+            <figure>
+              <a href="images/learning-tools/posing-tool-2.jpg" target="_blank"><img src="images/learning-tools/posing-tool-2.jpg" alt="Posing tool in a second pose" loading="lazy"></a>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I have an Advanced Diploma in Game Development from Algonquin College (2022). Since then I've
+        built gameplay systems and tools for indie games, including rollback netcode for an unannounced
+        fighting game. I've also run equipment and safety training in a college makerspace, supported
+        students in an accessible technology lab, and spent seven summers teaching kids CAD, 3D printing,
+        programming and robotics.
+      </p>
+      <p>
+        I like work where I get to build things and help other people learn to build things. I'm
+        looking for part-time roles in game development, maker or STEM education, and hands-on
+        technical work around Pittsburgh.
+      </p>
+    </section>
+
+    <!-- ===================== RESUME =====================
+         Export each resume as a PDF into the "files" folder using these exact names.
+    -->
+    <section id="resume">
+      <h2>Resume</h2>
+      <div class="resume-links">
+        <a class="button" href="files/resume-game-software.pdf">Game &amp; Software</a>
+        <a class="button" href="files/resume-education-makerspace.pdf">Education &amp; Makerspace</a>
+        <a class="button" href="files/resume-technician-prototyping.pdf">Technician &amp; Prototyping</a>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href="mailto:jkaplanhall@gmail.com">jkaplanhall@gmail.com</a>
+        <!-- Add your GitHub / LinkedIn / itch.io when you have them:
+        · <a href="https://github.com/YOUR-USERNAME">GitHub</a>
+        · <a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a>
+        -->
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">© 2026 Jacob Kaplan-Hall</footer>
+
+</body>
+</html>

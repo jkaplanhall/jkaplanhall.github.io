@@ -1,0 +1,22 @@
+I've been  having fun building and flying FPV quadcopters since 2020. ive constructed 4 of my personal drones as well as some for friends.
+I have always enjoyed the process of building the drone, from choosing parts, to wiring in the electronics. It took me a little while get comfrotable flying,
+but I'm glad I stuck with it.
+
+One thing I find particularly interesting is the process of tuning a quadcopter.
+
+because of differences in weight distribution,small diviations of the speed of the motors, and air disturbances, simply feeding the same power to all four motors does not keep it stable, and it will quickly flip over.
+Keeping the drone stable requires constant measurements of the drones orientation, and changes to each motor speed to keep the drone at the desired rotation. This process happens thousands of times a second using something called a PID loop.
+The PID loops job is look at the current rotation as well as the desired rotation (or goal), and create corrective commands that drive the drone from its current rotation to the desired rotation.
+
+The question is: how hard should the PID loop push to correct the drones rotation?
+too hard and the drone will overshoot its target, sometimes causing the drone to ossilate as it continuously overshoots the goal.
+too soft and the drone will feel sluggish to control, and may have difficulty handling even light air turblulance.
+
+
+the process of finding the correct values to place into the PID loop is called tuning.
+
+a well tuned drone should feel responsive, and be able to maintain control in high turblulance, like when the drone is decending through air scrambled by its propellers (propwash)
+
+
+
+

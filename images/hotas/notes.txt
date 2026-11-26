@@ -1,0 +1,8 @@
+This is my 3D printed HOTAS stick and gimbal. The stick is modeled after the stick found in the F16. The gimbal design is based on Olukelos gimbal with some modifications to use magnetic encoders for measurement https://www.thingiverse.com/thing:2496028
+It has 26 buttons and a gimbaled X and Y axis. It works extremely well, and can be customized with several different gimbal cams for different levels of detent.
+
+20 of the buttons are configured as a button matrix, reducing the wires required for these buttons from 20 to just 9
+[diagram of 5 x 4 button matrix]
+
+I have been using this gimbal for over 3 years now, for just being printed out of PLA, it has held up suprisingly well and there is no serious wear.
+I have only needed to replace a single electronic switch after over 500 hours of use.

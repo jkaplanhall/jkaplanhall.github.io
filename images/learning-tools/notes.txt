@@ -1,0 +1,3 @@
+this 3D printed posing practice tool was developed at algonquin college as a collaboration between the Maker Space and the Animation department.
+It works by representing the lower and upper torso in a simplified manner to focus on fudemental body proportions and posing.
+The two pieces are PLA while the connecting snap fit is made of PETG to reduce wear and increase the holding force of the joint.

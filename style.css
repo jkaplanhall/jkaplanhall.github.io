@@ -1,0 +1,163 @@
+/* ---------- Colors (light + dark) ---------- */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1d1f22;
+  --muted: #5d6168;
+  --line: #e2e3e0;
+  --accent: #c0392b;       /* matches the red headings on your resume */
+  --accent-soft: #fbeae8;
+  --note-bg: #f1f2ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e9eaec;
+    --muted: #a3a8b0;
+    --line: #2d3137;
+    --accent: #ef6a5b;
+    --accent-soft: #3a2422;
+    --note-bg: #24282d;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+section, article { scroll-margin-top: 72px; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.35rem; }
+p { margin: 0 0 14px; }
+ul { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+
+img, video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--line); }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.nav-links { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+.nav-links a:hover { color: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 24px; }
+.eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; margin: 0 0 8px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); max-width: 20ch; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+.index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.index a {
+  text-decoration: none; color: var(--text); font-size: .9rem;
+  border: 1px solid var(--line); background: var(--surface);
+  padding: 6px 14px; border-radius: 999px;
+}
+.index a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Tags / buttons ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.tags span {
+  background: var(--accent-soft); color: var(--accent);
+  padding: 3px 11px; border-radius: 999px; font-size: .8rem; font-weight: 500;
+}
+.button {
+  display: inline-block; padding: 10px 18px; border-radius: 8px;
+  border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600;
+}
+.button:hover { background: var(--accent); color: #fff; }
+.button.small { padding: 6px 14px; font-size: .9rem; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+
+/* ---------- Groups ---------- */
+.group { padding-top: 64px; }
+.group-title { font-size: 2rem; margin-bottom: 4px; }
+.group-lead { color: var(--muted); margin-bottom: 8px; }
+
+/* ---------- Project blocks ---------- */
+.project {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 28px; margin-top: 28px;
+}
+.project.featured { margin-top: 40px; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.project-head { margin-bottom: 20px; max-width: 75ch; }
+.kind { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+.tagline { color: var(--muted); font-size: 1.05rem; margin-bottom: 10px; }
+/* Phone-shot (portrait) videos: keep them a sensible size and centered */
+video.portrait { aspect-ratio: 9 / 16; width: 100%; max-width: 340px; margin: 0 auto; object-fit: cover; }
+figure:has(> video.portrait) figcaption { max-width: 340px; margin-left: auto; margin-right: auto; }
+.video-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 340px)); justify-content: center; gap: 24px; margin-top: 28px; }
+
+.project-body { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.prose { max-width: 62ch; }
+.media-col { display: grid; gap: 16px; }
+.note {
+  background: var(--note-bg); border-left: 3px solid var(--accent);
+  padding: 10px 14px; border-radius: 6px; font-size: .92rem; color: var(--muted);
+}
+
+.gallery-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gallery-2 .span-2 { grid-column: span 2; }
+.gallery-2 img { aspect-ratio: 3 / 4; object-fit: cover; }
+.gallery-2 .span-2 img { aspect-ratio: 4 / 3; }
+#drones .gallery-2 img { aspect-ratio: 4 / 3; }
+
+.embed { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.inline-diagram { margin: 4px 0 16px; }
+.inline-diagram img { background: #eee; max-width: 420px; }
+.wide { margin-top: 24px; }
+.wide img { background: #eee; }
+
+/* Deep dive */
+.deep-dive { margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--line); }
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.figure-pair img { background: #808080; }
+.sub-lead { color: var(--muted); max-width: 70ch; }
+
+/* Button matrix diagram */
+.matrix { margin: 6px 0 18px; padding: 14px; background: var(--note-bg); border-radius: 10px; }
+.matrix svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+.m-wire line { stroke: var(--muted); stroke-width: 2; }
+.m-wire.col line { stroke: var(--accent); }
+.m-btn circle { fill: var(--surface); stroke: var(--text); stroke-width: 2; }
+.m-label text { fill: var(--muted); font-size: 13px; font-family: inherit; }
+
+/* ---------- About / resume / contact ---------- */
+#about, #resume, #contact { padding-top: 56px; }
+#about p { max-width: 68ch; }
+.resume-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 56px 20px 32px; }
+
+/* ---------- Phones / narrow screens ---------- */
+@media (max-width: 820px) {
+  .project { padding: 20px 16px; }
+  .project-body, .split { grid-template-columns: 1fr; }
+  .figure-pair { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  main { padding: 0 16px; }
+  .figure-pair { grid-template-columns: 1fr; }
+}

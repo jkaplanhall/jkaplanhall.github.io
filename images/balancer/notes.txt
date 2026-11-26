@@ -1,0 +1,29 @@
+This is a inverted pendulum desk toy I am currently designing for production. 
+This type, with the rotating pivot and swing arm is known as a Furuta pendulum, and was originally developed in 1992 by Katsuhisa Furuta at the
+Tokyo Institute of Technology.
+
+You will likely find these in educational or research settings, where they are being used to study implementations of control theroy, Turns out they are also just really cool.
+I find these devices utterly entertaining, I've likely spent hours at this point just pushing the pendulum around and watching it settle and become perfectly still.
+What suprised me was the lack of availability for a version, available just to mess around with and enjoy.
+While there are kits available, they often are just a raw assembly of metal hardware, sensors, and wires, sold without a controller or any software to make it work.
+
+I want to create something that anyone could have fun and interact with, as well as some features to explore a little further for the curious mind, without needing an engineering degree.
+It has an interface which allows control settings and modes to be changed, graphs that show different aspects of the control system working in real time, and a few hidden easter eggs :)
+
+This version uses a stepper motor to drive the central rotation through a pulley, and a magnetic rotary encoder to measure the angle of the pendulum.
+This project was born out of curiousity to explore control systems, primarily PID control at first, but then moving to more advanced control tecniques such as LQR.
+I leaned a huge amount about embedded devices and development using the Raspberry Pi Pico.
+
+
+
+
+Id like to share an awesome feature unique to the Pi Pico called Programmable Input Output, or PIO for short.
+The Pico has 2 PIO blocks, each capable of running 4 state machines with a simplified set of instructions. Each instruction takes exactly 1 clock cycle to complete, making timing easier to determine.
+These PIO blocks are simple but powerful tools primarily designed to allow developers to program almost any digital hardware interface without requiring dedicated hardware to do so. These can also be used to extend the Picos existing
+hardware used for UART, I2C,and SPI to allow it to connect to many different devices at once.
+
+I used the PIO as an adjustible timer to control the pulse sent to the stepper motor.
+This allows the CPU to handle the main control loop and simply update the pulse rate the PIO block provides to the stepper.
+This allows us to reach much higher step rates, and control the stepper motor more accurately.
+
+
