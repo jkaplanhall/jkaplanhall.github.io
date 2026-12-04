@@ -105,29 +105,35 @@
         <h3>The production board</h3>
         <p class="sub-lead">
           A custom controller PCB I designed in KiCad to take the pendulum from prototype to product.
-          The first boards are on their way to me now.
+          The first boards have arrived, and the first one is assembled.
         </p>
-        <div class="split">
-          <div class="prose">
+        <div class="prose">
             <p>The board puts everything the pendulum needs into one layout:</p>
             <ul>
-              <li>A <strong>Raspberry Pi Pico</strong> socketed as the main controller.</li>
+              <li>A <strong>Raspberry Pi Pico</strong> soldered directly to the board as the main controller.</li>
               <li>A <strong>TMC2209</strong> stepper driver module for quiet, precise motor control.</li>
               <li><strong>24 V DC input</strong>, with an onboard DC-DC converter supplying 5 V to the logic.</li>
               <li>Keyed connectors for the <strong>motor</strong>, the <strong>angle sensor</strong>, and the <strong>user interface</strong>.</li>
               <li>A keep-out zone under the Pico's antenna and four corner mounting holes.</li>
             </ul>
-          </div>
-          <div class="figure-pair">
-            <figure>
-              <a href="images/balancer/circuit-board-render.png" target="_blank"><img src="images/balancer/circuit-board-render.png" alt="3D render of the controller PCB with Raspberry Pi Pico, TMC2209 driver and connectors" loading="lazy"></a>
-              <figcaption>3D render of the assembled board.</figcaption>
-            </figure>
-            <figure>
-              <a href="images/balancer/circuit-board-diagram.png" target="_blank"><img src="images/balancer/circuit-board-diagram.png" alt="KiCad PCB layout showing traces between the Pico, TMC2209, sensor, motor and interface connectors" loading="lazy"></a>
-              <figcaption>KiCad layout.</figcaption>
-            </figure>
-          </div>
+        </div>
+        <div class="board-steps">
+          <figure>
+            <a href="images/balancer/circuit-board-diagram.png" target="_blank"><img src="images/balancer/circuit-board-diagram.png" alt="KiCad PCB layout showing traces between the Pico, TMC2209, sensor, motor and interface connectors" loading="lazy"></a>
+            <figcaption><span class="step">1</span> Layout in KiCad.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/balancer/circuit-board-render.png" target="_blank"><img src="images/balancer/circuit-board-render.png" alt="3D render of the controller PCB with Raspberry Pi Pico, TMC2209 driver and connectors" loading="lazy"></a>
+            <figcaption><span class="step">2</span> 3D render to check fit.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/balancer/pcb-blank.jpg" target="_blank"><img src="images/balancer/pcb-blank.jpg" alt="The bare manufactured green PCB with Sensor, Motor, Interface and TMC2209 footprints" loading="lazy"></a>
+            <figcaption><span class="step">3</span> The bare board from the fab.</figcaption>
+          </figure>
+          <figure>
+            <a href="images/balancer/pcb-populated.jpg" target="_blank"><img src="images/balancer/pcb-populated.jpg" alt="The assembled PCB with a Raspberry Pi Pico, a TMC2209 driver with heatsink, connectors and a capacitor soldered on" loading="lazy"></a>
+            <figcaption><span class="step">4</span> Assembled and soldered.</figcaption>
+          </figure>
         </div>
       </div>
 

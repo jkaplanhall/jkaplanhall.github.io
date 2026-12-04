@@ -136,6 +136,13 @@ figure:has(> video.portrait) figcaption { max-width: 340px; margin-left: auto; m
 .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .figure-pair img { background: #808080; }
 .sub-lead { color: var(--muted); max-width: 70ch; }
+.board-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+.board-steps img { aspect-ratio: 1 / 1; object-fit: cover; }
+.step {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: .75rem; font-weight: 700;
+}
+@media (max-width: 820px) { .board-steps { grid-template-columns: 1fr 1fr; } }
 
 /* Button matrix diagram */
 .matrix { margin: 6px 0 18px; padding: 14px; background: var(--note-bg); border-radius: 10px; }
